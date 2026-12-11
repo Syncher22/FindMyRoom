@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find my Room – Verlauf dich nie wieder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e4e8ef;--soft:#eef3ff;--accent:#2563eb;--on-accent:#fff;--ok:#16a34a;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#121826;--text:#e5e9f2;--muted:#8b96aa;--line:#232c3d;--soft:#172036;--accent:#6ea0ff;--on-accent:#0b1220;--ok:#4ade80}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#121826;--text:#e5e9f2;--muted:#8b96aa;--line:#232c3d;--soft:#172036;--accent:#6ea0ff;--on-accent:#0b1220;--ok:#4ade80}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:1.1rem;color:var(--text);text-decoration:none}
+.links{display:flex;gap:22px;align-items:center}.links a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}.links a:hover{color:var(--text)}
+.links a.btn{color:var(--on-accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:12px;padding:11px 20px;text-decoration:none;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+section{padding:84px 0}
+.hero{padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:5px 12px}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;margin:18px 0;font-weight:800}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.03em;line-height:1.15;margin:12px 0 14px;font-weight:700}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:0}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 20px 50px rgba(15,23,42,.1);color:#0f172a}
+.plan svg{display:block;width:100%;height:auto}
+.chipr{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.85rem;color:#475569;flex-wrap:wrap}
+.chipr b{background:#eef3ff;color:#2563eb;border-radius:999px;padding:4px 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{display:block;font-size:2.2rem;letter-spacing:-.03em;color:var(--accent);line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;gap:16px;margin-top:32px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:1.1rem;letter-spacing:-.01em}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem}
+.pill{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:3px 10px;background:#fff3d6;color:#8a5a00;margin-left:6px;vertical-align:middle}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+.chain{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:30px}
+.chain div{flex:1;min-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:600;font-size:.95rem}
+.chain i{align-self:center;color:var(--accent);font-style:normal;font-weight:700}
+.note{color:var(--muted);font-size:.85rem;margin-top:12px}
+.steps{counter-reset:s}.steps .card{position:relative;padding-top:54px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:22px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--card);border:1px solid var(--line);font-size:.95rem}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.formula{background:var(--soft);border-radius:16px;padding:18px 22px;margin-top:24px;font-weight:600}
+.formula small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.team .card{text-align:center}.av{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:1.4rem;margin:0 auto 8px}
+.road{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.road ul{list-style:none;margin:12px 0 0;padding:0}.road li{padding:8px 0 8px 30px;position:relative;border-top:1px solid var(--line)}
+.road li::before{position:absolute;left:0;top:8px;font-weight:700}.done li::before{content:"✓";color:var(--ok)}.next li::before{content:"○";color:var(--muted)}
+.cta-box{background:var(--accent);color:var(--on-accent);border-radius:26px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.cta-box h2{margin-top:0}.cta-box p{opacity:.9;margin:0 0 20px}
+.cta-box .btn{background:var(--on-accent);color:var(--accent)}
+.cta-box img{width:170px;height:170px;border-radius:16px;background:#fff;padding:8px;image-rendering:pixelated}
+footer{padding:30px 0 40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.warn{background:#fff3d6;color:#8a5a00;text-align:center;font-size:.8rem;font-weight:600;padding:8px 16px}
+@media (max-width:900px){.hero .wrap,.g3,.g4,.g5,.road,.cta-box{grid-template-columns:minmax(0,1fr)}.links a:not(.btn){display:none}section{padding:56px 0}.stats{gap:10px}.stat{padding:14px}.stat b{font-size:1.6rem}.cta-box{padding:28px}.cta-box img{width:140px;height:140px}}
+.qrbox{width:180px;height:180px;background:#fff;border-radius:16px;padding:10px;display:grid;place-items:center}
+.qrbox img,.qrbox canvas{width:100%!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important}
+</style>
+</head>
+<body>
+<div class="warn">⚠ Prototyp – Testversion, Angaben ohne Gewähr</div>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 256 256" width="30" height="30" aria-hidden="true"><rect width="256" height="256" rx="58" fill="#2563eb"/><path d="M128 208 C128 208 64 148 64 106 A64 64 0 1 1 192 106 C192 148 128 208 128 208 Z" fill="#fff"/><path d="M108 138 V100 A20 20 0 0 1 148 100 V138 Z" fill="#2563eb"/><circle cx="139" cy="120" r="3.6" fill="#fff"/><path d="M50 214 C80 236 108 230 128 211" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/></svg>Find my Room</a>
+  <div class="links"><a href="#problem">Problem</a><a href="#loesung">Lösung</a><a href="#funktionen">Funktionen</a><a href="#ablauf">So geht’s</a><a href="#team">Team</a><a class="btn" href="app.html">App öffnen</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="tag">Projekt der Lakaienhorde · Prototyp</span>
+    <h1>Verlauf dich <em>nie wieder.</em></h1>
+    <p class="lead">Find my Room ist ein digitaler Wegweiser für unsere Schule: Raum eingeben, Route sehen, Schritt für Schritt hinfinden – auch für alle, die zum ersten Mal im Gebäude sind.</p>
+    <div class="cta"><a class="btn" href="app.html">App ausprobieren</a><a class="btn ghost" href="#problem">Warum das Ganze?</a></div>
+    <div class="stats"><div class="stat"><b>3</b><span>Etagen</span></div><div class="stat"><b>54</b><span>Räume mit Nummer</span></div><div class="stat"><b>14</b><span>Treppen im Netz</span></div></div>
+  </div>
+  <div><div class="plan"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 45 1590 775">
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#eef6e8"/><line x1="0" y1="0" x2="0" y2="10" stroke="#b9d3aa" stroke-width="3"/></pattern><pattern id="hatch2" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f3f3f3"/><line x1="0" y1="0" x2="0" y2="10" stroke="#d0d0d0" stroke-width="3"/></pattern><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker></defs>
+<rect x="230" y="680" width="690" height="40" fill="#b9bcc2"/>
+<rect x="880" y="330" width="40" height="470" fill="#b9bcc2"/>
+<rect x="780" y="450" width="100" height="50" fill="#b9bcc2"/>
+<rect x="920" y="400" width="290" height="30" fill="#b9bcc2"/>
+<rect x="920" y="520" width="290" height="30" fill="#b9bcc2"/>
+<rect x="920" y="650" width="290" height="30" fill="#b9bcc2"/>
+<rect x="1210" y="130" width="40" height="300" fill="#b9bcc2"/>
+<rect x="1250" y="130" width="340" height="40" fill="#b9bcc2"/>
+<g id="innenhof"><rect x="100" y="390" width="680" height="210" fill="url(#hatch)" stroke="#555" stroke-width="2"/><text x="440.0" y="495.0" text-anchor="middle" font-size="22" fill="#5b7f4a" font-style="italic">Innenhof</text></g>
+<g id="nebengebaeude"><rect x="1290" y="560" width="70" height="220" fill="url(#hatch2)" stroke="#555" stroke-width="2"/><text x="1325.0" y="670.0" text-anchor="middle" font-size="22" fill="#5b7f4a" font-style="italic"></text></g>
+<g class="room" id="room-x-100-300" data-room="" data-name="Foyer"><rect x="100" y="300" width="200" height="90" fill="#d6ecd2" stroke="#333" stroke-width="2"/>
+<text x="200.0" y="351.5" text-anchor="middle" font-size="13.5" fill="#333">Foyer</text>
+</g>
+<g class="room" id="room-088-350-300" data-room="088" data-name="Labor Naturwiss."><rect x="350" y="300" width="110" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="405.0" y="333.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">088</text>
+<text x="405.0" y="354.5" text-anchor="middle" font-size="13.5" fill="#333">Labor</text>
+<text x="405.0" y="369.5" text-anchor="middle" font-size="13.5" fill="#333">Naturwiss.</text>
+</g>
+<g class="room" id="room-085-460-300" data-room="085" data-name="Labor Naturwiss."><rect x="460" y="300" width="120" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="520.0" y="333.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">085</text>
+<text x="520.0" y="354.5" text-anchor="middle" font-size="13.5" fill="#333">Labor</text>
+<text x="520.0" y="369.5" text-anchor="middle" font-size="13.5" fill="#333">Naturwiss.</text>
+</g>
+<g class="room" id="room-083-580-300" data-room="083" data-name="Labor Naturwiss."><rect x="580" y="300" width="120" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="640.0" y="333.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">083</text>
+<text x="640.0" y="354.5" text-anchor="middle" font-size="13.5" fill="#333">Labor</text>
+<text x="640.0" y="369.5" text-anchor="middle" font-size="13.5" fill="#333">Naturwiss.</text>
+</g>
+<g class="room" id="room-081-700-300" data-room="081" data-name="Labor Naturwiss."><rect x="700" y="300" width="150" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="775.0" y="341.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">081</text>
+<text x="775.0" y="362.0" text-anchor="middle" font-size="13.5" fill="#333">Labor Naturwiss.</text>
+</g>
+<g class="room" id="room-066-780-390" data-room="066" data-name="Klassenraum SV"><rect x="780" y="390" width="100" height="60" fill="#cfe3f7" stroke="#333" stroke-width="2"/>
+<text x="830.0" y="408.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">066</text>
+<text x="830.0" y="429.5" text-anchor="middle" font-size="13.5" fill="#333">Klassenraum</text>
+<text x="830.0" y="444.5" text-anchor="middle" font-size="13.5" fill="#333">SV</text>
+</g>
+<g class="room" id="room-019-780-500" data-room="019" data-name="Klassenraum SV"><rect x="780" y="500" width="100" height="180" fill="#cfe3f7" stroke="#333" stroke-width="2"/>
+<text x="830.0" y="578.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">019</text>
+<text x="830.0" y="599.5" text-anchor="middle" font-size="13.5" fill="#333">Klassenraum</text>
+<text x="830.0" y="614.5" text-anchor="middle" font-size="13.5" fill="#333">SV</text>
+</g>
+<g class="room" id="room-041-230-600" data-room="041" data-name="Laborräume Metall"><rect x="230" y="600" width="290" height="80" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="375.0" y="636.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">041</text>
+<text x="375.0" y="657.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-047-520-600" data-room="047" data-name="Laborräume Metall"><rect x="520" y="600" width="260" height="80" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="650.0" y="636.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">047</text>
+<text x="650.0" y="657.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-035-100-600" data-room="035" data-name="Vortragsraum"><rect x="100" y="600" width="130" height="200" fill="#e3d8f1" stroke="#333" stroke-width="2"/>
+<text x="165.0" y="696.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">035</text>
+<text x="165.0" y="717.0" text-anchor="middle" font-size="13.5" fill="#333">Vortragsraum</text>
+</g>
+<g class="room" id="room-042-310-720" data-room="042" data-name="Laborräume Metall"><rect x="310" y="720" width="230" height="80" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="425.0" y="756.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">042</text>
+<text x="425.0" y="777.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-048-540-720" data-room="048" data-name="Laborräume Metall"><rect x="540" y="720" width="150" height="80" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="615.0" y="756.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">048</text>
+<text x="615.0" y="777.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-050-690-720" data-room="050" data-name="Laborräume Metall"><rect x="690" y="720" width="130" height="80" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="755.0" y="756.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">050</text>
+<text x="755.0" y="777.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-065-920-330" data-room="065" data-name="Laborräume Metall"><rect x="920" y="330" width="120" height="70" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="980.0" y="353.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">065</text>
+<text x="980.0" y="374.5" text-anchor="middle" font-size="13.5" fill="#333">Laborräume</text>
+<text x="980.0" y="389.5" text-anchor="middle" font-size="13.5" fill="#333">Metall</text>
+</g>
+<g class="room" id="room-063-1040-330" data-room="063" data-name="Laborräume Metall"><rect x="1040" y="330" width="170" height="70" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1125.0" y="361.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">063</text>
+<text x="1125.0" y="382.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-062-920-430" data-room="062" data-name="Labor / Werkstätten Metall"><rect x="920" y="430" width="120" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="980.0" y="456.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">062</text>
+<text x="980.0" y="477.0" text-anchor="middle" font-size="13.5" fill="#333">Labor /</text>
+<text x="980.0" y="492.0" text-anchor="middle" font-size="13.5" fill="#333">Werkstätten</text>
+<text x="980.0" y="507.0" text-anchor="middle" font-size="13.5" fill="#333">Metall</text>
+</g>
+<g class="room" id="room-056-1040-430" data-room="056" data-name="Labor / Werkstätten Metall"><rect x="1040" y="430" width="170" height="90" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1125.0" y="463.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">056</text>
+<text x="1125.0" y="484.5" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkstätten</text>
+<text x="1125.0" y="499.5" text-anchor="middle" font-size="13.5" fill="#333">Metall</text>
+</g>
+<g class="room" id="room-058-920-550" data-room="058" data-name="Labor / Werkstätten Metall"><rect x="920" y="550" width="110" height="100" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="975.0" y="581.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">058</text>
+<text x="975.0" y="602.0" text-anchor="middle" font-size="13.5" fill="#333">Labor /</text>
+<text x="975.0" y="617.0" text-anchor="middle" font-size="13.5" fill="#333">Werkstätten</text>
+<text x="975.0" y="632.0" text-anchor="middle" font-size="13.5" fill="#333">Metall</text>
+</g>
+<g class="room" id="room-057-1030-550" data-room="057" data-name="Labor / Werkstätten Metall"><rect x="1030" y="550" width="180" height="100" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1120.0" y="588.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">057</text>
+<text x="1120.0" y="609.5" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkstätten</text>
+<text x="1120.0" y="624.5" text-anchor="middle" font-size="13.5" fill="#333">Metall</text>
+</g>
+<g class="room" id="room-055-920-680" data-room="055" data-name="Laborräume Metall"><rect x="920" y="680" width="150" height="120" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="995.0" y="736.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">055</text>
+<text x="995.0" y="757.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-054-1070-680" data-room="054" data-name="Laborräume Metall"><rect x="1070" y="680" width="140" height="120" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1140.0" y="736.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">054</text>
+<text x="1140.0" y="757.0" text-anchor="middle" font-size="13.5" fill="#333">Laborräume Metall</text>
+</g>
+<g class="room" id="room-075-1250-60" data-room="075" data-name="Labor / Werkstätten Bau- u. Holztechnik"><rect x="1250" y="60" width="170" height="70" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1335.0" y="83.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">075</text>
+<text x="1335.0" y="104.5" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkstätten</text>
+<text x="1335.0" y="119.5" text-anchor="middle" font-size="13.5" fill="#333">Bau- u. Holztechnik</text>
+</g>
+<g class="room" id="room-073-1420-60" data-room="073" data-name="Labor / Werkstätten Bau- u. Holztechnik"><rect x="1420" y="60" width="170" height="70" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1505.0" y="83.5" text-anchor="middle" font-size="20" font-weight="700" fill="#111">073</text>
+<text x="1505.0" y="104.5" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkstätten</text>
+<text x="1505.0" y="119.5" text-anchor="middle" font-size="13.5" fill="#333">Bau- u. Holztechnik</text>
+</g>
+<g class="room" id="room-070-1310-170" data-room="070" data-name="Labor / Werkst. Bau- u. Holztechnik"><rect x="1310" y="170" width="140" height="110" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1380.0" y="206.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">070</text>
+<text x="1380.0" y="227.0" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkst.</text>
+<text x="1380.0" y="242.0" text-anchor="middle" font-size="13.5" fill="#333">Bau- u.</text>
+<text x="1380.0" y="257.0" text-anchor="middle" font-size="13.5" fill="#333">Holztechnik</text>
+</g>
+<g class="room" id="room-072-1450-170" data-room="072" data-name="Labor / Werkst. Bau- u. Holztechnik"><rect x="1450" y="170" width="140" height="110" fill="#fbe0c3" stroke="#333" stroke-width="2"/>
+<text x="1520.0" y="206.0" text-anchor="middle" font-size="20" font-weight="700" fill="#111">072</text>
+<text x="1520.0" y="227.0" text-anchor="middle" font-size="13.5" fill="#333">Labor / Werkst.</text>
+<text x="1520.0" y="242.0" text-anchor="middle" font-size="13.5" fill="#333">Bau- u.</text>
+<text x="1520.0" y="257.0" text-anchor="middle" font-size="13.5" fill="#333">Holztechnik</text>
+</g>
+<g class="stairs"><rect x="300" y="300" width="50" height="90" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<line x1="300" y1="308" x2="350" y2="308" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="316" x2="350" y2="316" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="324" x2="350" y2="324" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="332" x2="350" y2="332" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="340" x2="350" y2="340" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="348" x2="350" y2="348" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="356" x2="350" y2="356" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="364" x2="350" y2="364" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="372" x2="350" y2="372" stroke="#555" stroke-width="1.2"/>
+<line x1="300" y1="380" x2="350" y2="380" stroke="#555" stroke-width="1.2"/>
+</g>
+<g class="stairs"><rect x="850" y="300" width="50" height="90" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<line x1="850" y1="308" x2="900" y2="308" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="316" x2="900" y2="316" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="324" x2="900" y2="324" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="332" x2="900" y2="332" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="340" x2="900" y2="340" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="348" x2="900" y2="348" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="356" x2="900" y2="356" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="364" x2="900" y2="364" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="372" x2="900" y2="372" stroke="#555" stroke-width="1.2"/>
+<line x1="850" y1="380" x2="900" y2="380" stroke="#555" stroke-width="1.2"/>
+</g>
+<g class="stairs"><rect x="230" y="720" width="40" height="80" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<line x1="230" y1="728" x2="270" y2="728" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="736" x2="270" y2="736" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="744" x2="270" y2="744" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="752" x2="270" y2="752" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="760" x2="270" y2="760" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="768" x2="270" y2="768" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="776" x2="270" y2="776" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="784" x2="270" y2="784" stroke="#555" stroke-width="1.2"/>
+<line x1="230" y1="792" x2="270" y2="792" stroke="#555" stroke-width="1.2"/>
+</g>
+<g class="stairs"><rect x="820" y="720" width="50" height="80" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<line x1="820" y1="728" x2="870" y2="728" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="736" x2="870" y2="736" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="744" x2="870" y2="744" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="752" x2="870" y2="752" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="760" x2="870" y2="760" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="768" x2="870" y2="768" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="776" x2="870" y2="776" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="784" x2="870" y2="784" stroke="#555" stroke-width="1.2"/>
+<line x1="820" y1="792" x2="870" y2="792" stroke="#555" stroke-width="1.2"/>
+</g>
+<g class="stairs"><rect x="1250" y="170" width="60" height="60" fill="#ffffff" stroke="#333" stroke-width="2"/>
+<line x1="1250" y1="178" x2="1310" y2="178" stroke="#555" stroke-width="1.2"/>
+<line x1="1250" y1="186" x2="1310" y2="186" stroke="#555" stroke-width="1.2"/>
+<line x1="1250" y1="194" x2="1310" y2="194" stroke="#555" stroke-width="1.2"/>
+<line x1="1250" y1="202" x2="1310" y2="202" stroke="#555" stroke-width="1.2"/>
+<line x1="1250" y1="210" x2="1310" y2="210" stroke="#555" stroke-width="1.2"/>
+<line x1="1250" y1="218" x2="1310" y2="218" stroke="#555" stroke-width="1.2"/>
+</g>
+<g class="wc"><rect x="240" y="300" width="60" height="50" fill="#ffffff" stroke="#333" stroke-width="2"/><text x="270.0" y="331.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f5fa8">WC</text></g>
+<g class="wc"><rect x="270" y="720" width="40" height="80" fill="#ffffff" stroke="#333" stroke-width="2"/><text x="290.0" y="766.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f5fa8">WC</text></g>
+<g class="wc"><rect x="1250" y="230" width="60" height="50" fill="#ffffff" stroke="#333" stroke-width="2"/><text x="1280.0" y="261.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1f5fa8">WC</text></g>
+<text x="1325" y="800" text-anchor="middle" font-size="11" fill="#777">Nebengebäude</text>
+<line x1="40" y1="345" x2="98" y2="345" stroke="#c0392b" stroke-width="5" marker-end="url(#arr)"/><text x="40" y="330" font-size="14" font-weight="700" fill="#c0392b">Haupteingang</text>
+<circle cx="130" cy="372" r="9" fill="#d62828" stroke="#fff" stroke-width="2"/><text x="146" y="377" font-size="13" font-weight="700" fill="#d62828">Standort</text>
+</svg><div class="chipr"><b>Erdgeschoss</b><span>Draufsicht, nachgezeichnet nach dem Brandschutzplan</span></div></div></div>
+</div></header>
+
+<section id="problem" class="alt"><div class="wrap">
+  <span class="eyebrow">Das Problem</span>
+  <h2>Ein großes Gebäude, aber kein einfacher Weg hindurch</h2>
+  <p class="lead">Mehrere Etagen, Ringflure, ein Innenhof und Seitentrakte: Wer neu ist, verliert schnell die Orientierung. Der vorhandene Brandschutzplan zeigt zwar alles, ist aber schräg gezeichnet, hat kleine Raumnummern und hängt nur an der Wand.</p>
+  <div class="chain"><div>Unübersichtliches Gebäude</div><i>→</i><div>Unsicherheit und langes Suchen</div><i>→</i><div>Stress und Verspätung</div><i>→</i><div>Holpriger Schulstart</div></div>
+  <p class="note">Das ist unsere Annahme aus der Projektarbeit, noch nicht durch eine Befragung belegt.</p>
+  <div class="grid g4">
+    <div class="card"><div class="ico">🎒</div><h3>Neue Schüler</h3><p>Brauchen am ersten Tag schnell den Weg zum Klassenraum.</p></div>
+    <div class="card"><div class="ico">👪</div><h3>Eltern und Besucher</h3><p>Finden Verwaltung oder Veranstaltungsraum ohne Nachfragen.</p></div>
+    <div class="card"><div class="ico">🧑‍🏫</div><h3>Lehrkräfte</h3><p>Finden bei Vertretung auch fremde Räume sofort.</p></div>
+    <div class="card"><div class="ico">🎓</div><h3>Gäste und Prüfungen</h3><p>Kommen ohne Einweisung ans Ziel.</p></div>
+  </div>
+</div></section>
+
+<section id="loesung"><div class="wrap">
+  <span class="eyebrow">Unsere Lösung</span>
+  <h2>Ein digitaler Wegweiser für die ganze Schule</h2>
+  <p class="lead">Wir erfassen den Schulgrundriss digital und berechnen daraus Routen. Das Ergebnis läuft im Browser, ganz ohne Installation, und ist über einen QR-Code mit einem Scan erreichbar.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico">⚡</div><h3>Schnelle Orientierung</h3><p>Vom Eingang zum Raum in Sekunden statt in Minuten.</p></div>
+    <div class="card"><div class="ico">🙂</div><h3>Angstfreier Schulstart</h3><p>Niemand muss fragen oder sich verlaufen, und das nimmt Druck am ersten Tag.</p></div>
+    <div class="card"><div class="ico">✨</div><h3>Moderne Repräsentation</h3><p>Die Schule zeigt sich digital, übersichtlich und zeitgemäß.</p></div>
+  </div>
+</div></section>
+
+<section id="funktionen" class="alt"><div class="wrap">
+  <span class="eyebrow">Funktionen</span>
+  <h2>Was Find my Room schon kann</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🏢</div><h3>Etagenwahl</h3><p>Erdgeschoss, 1. und 2. Obergeschoss als klare Draufsicht, mit Zoom und Verschieben.</p></div>
+    <div class="card"><div class="ico">🔎</div><h3>Raumsuche</h3><p>Nach Raumnummer oder Name suchen. Räume lassen sich auch direkt im Plan antippen.</p></div>
+    <div class="card"><div class="ico">🧭</div><h3>Route und Wegbeschreibung</h3><p>Der Weg wird im Plan gezeichnet und in Worten erklärt: links, rechts, Meter, Treppe.</p></div>
+    <div class="card"><div class="ico">📍</div><h3>Start überall</h3><p>Start ist der Standort am Haupteingang oder jeder andere Raum, zum Beispiel von 063 nach 150.</p></div>
+    <div class="card"><div class="ico">🪜</div><h3>Etagenwechsel</h3><p>Die Route führt über die Treppen und wechselt selbst zur passenden Etage.</p></div>
+    <div class="card"><div class="ico">📱</div><h3>QR-Code und Handy</h3><p>Ein Scan öffnet die App im Browser, auch auf dem Smartphone.</p></div>
+    <div class="card"><div class="ico">🎬</div><h3>Kurze Videos zu den Räumen <span class="pill">Geplant</span></h3><p>Ein Blick in den Raum, bevor man ihn betritt. Das nimmt zusätzlich die Scheu.</p></div>
+  </div>
+</div></section>
+
+<section id="ablauf"><div class="wrap">
+  <span class="eyebrow">So geht’s</span>
+  <h2>In vier Schritten zum Raum</h2>
+  <div class="grid g4 steps">
+    <div class="card"><h3>Ziel eingeben</h3><p>Raumnummer oder Name tippen, oder den Raum im Plan antippen.</p></div>
+    <div class="card"><h3>Route berechnen</h3><p>Die App sucht im Wegenetz aus Fluren und Treppen den kürzesten Weg.</p></div>
+    <div class="card"><h3>Weg im Plan sehen</h3><p>Start (A) und Ziel (B) sind markiert, die Route läuft als Linie dazwischen.</p></div>
+    <div class="card"><h3>Schritt für Schritt</h3><p>Die Wegbeschreibung führt durch Abbiegungen und Treppen bis zum Ziel.</p></div>
+  </div>
+  <div class="scroll"><table>
+    <tr><th>Beispielroute</th><th>Strecke</th><th>Gehzeit</th><th>Treppen</th></tr>
+    <tr><td>Raum 063 → Raum 150</td><td>ca. 78 m</td><td>ca. 2 Min</td><td>1</td></tr>
+    <tr><td>Standort → Raum 241</td><td>ca. 99 m</td><td>ca. 3 Min</td><td>2</td></tr>
+    <tr><td>Raum 170 → Raum 230</td><td>ca. 135 m</td><td>ca. 4 Min</td><td>3</td></tr>
+  </table></div>
+  <p class="note">Strecken und Zeiten sind geschätzt, weil der Plan nicht maßstabsgetreu ist.</p>
+</div></section>
+
+<section id="technik" class="alt"><div class="wrap">
+  <span class="eyebrow">Hinter den Kulissen</span>
+  <h2>Vom Brandschutzplan zur Route</h2>
+  <div class="grid g3">
+    <div class="card"><div class="ico">🗺️</div><h3>Plan digitalisiert</h3><p>Das Foto des Brandschutzplans wurde entzerrt und als saubere Draufsicht nachgezeichnet, je eine Karte pro Etage.</p></div>
+    <div class="card"><div class="ico">🕸️</div><h3>Wegenetz</h3><p>Flure, Türen und Treppen bilden ein Netz. Jeder Raum hängt mit einer Tür am nächsten Flur.</p></div>
+    <div class="card"><div class="ico">🧮</div><h3>Kürzester Weg</h3><p>Der Dijkstra-Algorithmus findet die kürzeste Verbindung, auch über mehrere Etagen.</p></div>
+  </div>
+  <div class="formula">Gehzeit = Strecke ÷ 1,2 m/s + 25 s je Treppe<small>Annahmen: normales Gehtempo, geschätzter Maßstab. Die App besteht aus einer einzigen Datei (HTML, CSS, JavaScript) und läuft komplett im Browser.</small></div>
+</div></section>
+
+<section id="team"><div class="wrap team">
+  <span class="eyebrow">Unser Team</span>
+  <h2>Die Lakaienhorde</h2>
+  <div class="grid g5">
+    <div class="card"><div class="av">L</div><h3>Leon</h3><p>Design</p></div>
+    <div class="card"><div class="av">B</div><h3>Ben</h3><p>Digital Map</p></div>
+    <div class="card"><div class="av">M</div><h3>Maksym</h3><p>Website</p></div>
+    <div class="card"><div class="av">E</div><h3>Edian</h3><p>Map Layout</p></div>
+    <div class="card"><div class="av">P</div><h3>Patrik</h3><p>Assistent (Doku)</p></div>
+  </div>
+</div></section>
+
+<section id="stand" class="alt"><div class="wrap">
+  <span class="eyebrow">Stand und Ausblick</span>
+  <h2>Was fertig ist und was noch kommt</h2>
+  <div class="road">
+    <div class="card done"><h3>Fertig im Prototyp</h3><ul><li>Schulgrundriss digital erfasst (3 Etagen)</li><li>Raumsuche und Markierung im Plan</li><li>Routen mit Wegbeschreibung über mehrere Etagen</li><li>Neues, klares App-Design mit Logo</li><li>QR-Code zum Öffnen</li></ul></div>
+    <div class="card next"><h3>Als Nächstes</h3><ul><li>Kurze Videos zu den einzelnen Räumen</li><li>Eigene Webadresse statt Testlink</li><li>Pläne vor Ort mit dem Gebäude abgleichen</li><li>Test mit neuen Schülern und Feedback</li><li>Klärung der Rechte am Plan mit der Schule</li></ul></div>
+  </div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <div class="cta-box">
+    <div><h2>Probier es aus.</h2><p>Scanne den QR-Code oder öffne die App direkt im Browser. Fragen und Feedback gern an Info@Lakaienhorde.com.</p><a class="btn" href="app.html">App öffnen</a></div>
+    <div id="qr" class="qrbox" aria-label="QR-Code zur App"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© Lakaienhorde · Find my Room</span><span>Prototyp – Testversion, Angaben ohne Gewähr</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* QR-Code zeigt automatisch auf app.html – egal, unter welcher Adresse die Seite liegt */
+(function(){var box=document.getElementById('qr');
+try{new QRCode(box,{text:new URL('app.html',location.href).href,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});}
+catch(e){box.style.display='none';}})();
+</script>
+</body>
+</html>
